@@ -1,0 +1,160 @@
+:root {
+  --green: #2f5d3a;
+  --green-dark: #1f4128;
+  --moss: #7a9a4f;
+  --cream: #f6f1e4;
+  --ink: #22261f;
+  --muted: #5d6357;
+  --accent: #d9822b;
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, .25);
+  font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--green-dark); }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+
+.screen { display: none; position: fixed; inset: 0; }
+.screen.active { display: block; }
+
+.primary {
+  background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+  padding: .8em 1.6em; font-weight: 700; font-size: 1.05rem;
+}
+.primary:not(:disabled):hover { filter: brightness(1.08); }
+
+.error { color: #b3261e; background: #fde8e6; padding: .6em .9em; border-radius: 8px; }
+
+/* ---------- タイトル ---------- */
+#screen-title {
+  background:
+    radial-gradient(ellipse at 20% 110%, var(--moss) 0 30%, transparent 31%),
+    radial-gradient(ellipse at 80% 120%, #4f7a3c 0 35%, transparent 36%),
+    linear-gradient(#cfe3e8, var(--cream));
+  overflow-y: auto;
+}
+.title-card {
+  max-width: 640px; margin: 8vh auto; padding: 2rem 1.5rem; text-align: center;
+}
+.logo { font-size: clamp(2.8rem, 9vw, 4.6rem); margin: 0; color: var(--green-dark); letter-spacing: .02em; }
+.logo span { color: var(--accent); }
+.tagline { font-size: 1.3rem; font-weight: 700; margin: .4rem 0 1.2rem; }
+.howto { color: var(--muted); line-height: 1.8; }
+.modes { display: grid; gap: 1rem; margin-top: 2rem; }
+.mode-btn {
+  display: flex; flex-direction: column; gap: .3rem; text-align: left;
+  background: #fff; border: 3px solid var(--green); border-radius: var(--radius);
+  padding: 1.1rem 1.3rem; box-shadow: 0 4px 0 var(--green-dark);
+}
+.mode-btn strong { font-size: 1.35rem; color: var(--green-dark); }
+.mode-btn small { color: var(--muted); }
+.mode-btn.pro { border-color: var(--accent); box-shadow: 0 4px 0 #9c5a17; }
+.mode-btn.pro strong { color: #9c5a17; }
+.mode-btn:not(:disabled):hover { transform: translateY(-2px); }
+
+/* ---------- 問題画面 ---------- */
+#pano { position: absolute; inset: 0; }
+.hud {
+  position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; flex-wrap: wrap;
+  pointer-events: none; z-index: 2;
+}
+.hud-logo, .hud-chip {
+  background: rgba(31, 65, 40, .88); color: #fff; padding: .4em .9em; border-radius: 999px;
+  font-weight: 700; font-size: .95rem;
+}
+.hud-logo { background: var(--accent); }
+.loading {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
+  background: rgba(31, 65, 40, .85); color: #fff; font-size: 1.4rem; font-weight: 700;
+}
+.loading[hidden] { display: none; }
+
+.guess-panel {
+  position: absolute; right: 16px; bottom: 28px; z-index: 3;
+  width: 400px; display: flex; flex-direction: column; gap: 8px;
+  transition: width .2s ease;
+}
+.guess-panel:hover, .guess-panel.pinned { width: 620px; }
+#guess-map {
+  height: 280px; border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 3px solid #fff; transition: height .2s ease;
+}
+.guess-panel:hover #guess-map, .guess-panel.pinned #guess-map { height: 440px; }
+.guess-toggle { display: none; }
+.guess-actions { display: flex; gap: 8px; }
+.guess-actions #submit-btn { flex: 1; }
+.hint-btn {
+  background: #fff8e6; color: #7a4a12; border: 2px solid var(--accent); border-radius: 999px;
+  padding: .6em 1em; font-weight: 700; white-space: nowrap;
+}
+.hint-btn[hidden] { display: none; }
+.answer-calc { display: block; font-size: 1.05rem; font-weight: 700; color: var(--muted); }
+
+/* ---------- 答え合わせ ---------- */
+.overlay {
+  position: absolute; inset: 0; z-index: 10; background: rgba(20, 30, 20, .6);
+  display: grid; place-items: center; padding: 16px;
+}
+.overlay[hidden] { display: none; }
+.answer-card {
+  width: min(1100px, 100%); background: var(--cream); border-radius: var(--radius);
+  overflow: hidden; display: grid; grid-template-columns: 1.6fr 1fr; box-shadow: var(--shadow);
+}
+#answer-map { min-height: 460px; }
+.answer-body { padding: 1.6rem; display: flex; flex-direction: column; gap: .4rem; }
+.answer-score { font-size: 3rem; font-weight: 800; margin: 0; color: var(--green-dark); }
+.answer-score small { font-size: 1.1rem; margin-left: .2em; }
+.answer-distance { margin: 0 0 .6rem; color: var(--muted); font-size: 1.1rem; }
+#answer-name { margin: .4rem 0 .2rem; font-size: 1.4rem; }
+#answer-text { margin: 0; line-height: 1.7; white-space: pre-line; font-size: .95rem; }
+.answer-body .primary { margin-top: auto; align-self: flex-start; }
+
+/* ---------- 結果 ---------- */
+#screen-result { background: var(--cream); overflow-y: auto; }
+.result-card { max-width: 860px; margin: 0 auto; padding: 2rem 1.2rem 3rem; text-align: center; }
+.result-label { margin: 0; color: var(--muted); font-weight: 700; }
+.result-total { margin: 0; font-size: 3.6rem; font-weight: 800; color: var(--green-dark); }
+.result-total small { font-size: 1.1rem; color: var(--muted); }
+.result-message { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin: .2rem 0 1rem; }
+#result-map { height: 380px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.result-list { list-style: none; padding: 0; margin: 1.2rem 0; text-align: left; }
+.result-list li {
+  display: grid; grid-template-columns: 3.2em 1fr auto auto; gap: .8em; align-items: center;
+  padding: .6em .8em; border-bottom: 1px solid #ddd5c0;
+}
+.result-list .no { font-weight: 800; color: var(--green); }
+.result-list .pts { font-weight: 800; }
+.result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.result-actions button:not(.primary) {
+  background: transparent; border: 2px solid var(--green); color: var(--green);
+  border-radius: 999px; padding: .7em 1.4em; font-weight: 700;
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 760px) {
+  /* 下の地図パネル（閉じた状態）がGoogleの帰属表示を隠さないよう、景色をその分だけ上に縮める */
+  #pano { bottom: calc(56px + env(safe-area-inset-bottom)); }
+  .hud { top: 8px; left: 8px; gap: 6px; }
+  .hud-logo { display: none; }
+  .hud-chip { font-size: .8rem; }
+  .guess-panel, .guess-panel:hover {
+    left: 0; right: 0; bottom: 0; width: auto; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(31, 65, 40, .92); border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .guess-toggle {
+    display: block; background: transparent; color: #fff; border: 0; font-weight: 700; padding: .3em;
+  }
+  #guess-map, .guess-panel:hover #guess-map { height: 0; border-width: 0; }
+  .guess-panel.open #guess-map { height: 52vh; border-width: 3px; }
+  .guess-panel .guess-actions { display: none; }
+  .guess-panel.open .guess-actions { display: flex; }
+  .guess-actions button { font-size: .9rem; padding: .7em .9em; white-space: nowrap; }
+  .answer-card { grid-template-columns: 1fr; max-height: 100%; overflow-y: auto; }
+  #answer-map { min-height: 42vh; }
+  .answer-score { font-size: 2.4rem; }
+  #result-map { height: 300px; }
+  .result-total { font-size: 2.8rem; }
+}

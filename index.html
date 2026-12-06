@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>かわguesser ― この景色、川内村のどこ？</title>
+  <meta name="description" content="ストリートビューの景色から、福島県川内村のどこかを当てるゲーム。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- タイトル・モード選択 -->
+  <section id="screen-title" class="screen active">
+    <div class="title-card">
+      <h1 class="logo">かわ<span>guesser</span></h1>
+      <p class="tagline">この景色、川内村のどこ？</p>
+      <p class="howto">景色を見回したり、道を進んだりしながら手がかりを探して、<br>地図に📍を置いて答えます。全5問・1問5,000点。</p>
+      <div class="modes">
+        <button class="mode-btn" data-mode="beginner">
+          <strong>はじめてモード</strong>
+          <small>目印のある名所から出題。答え合わせで場所の紹介つき</small>
+        </button>
+        <button class="mode-btn pro" data-mode="pro">
+          <strong>プロモード</strong>
+          <small>村のどこからでも出題。地元の人も迷うかも</small>
+        </button>
+      </div>
+      <p id="title-error" class="error" hidden></p>
+    </div>
+  </section>
+
+  <!-- 問題画面 -->
+  <section id="screen-game" class="screen">
+    <div id="pano"></div>
+    <header class="hud">
+      <span class="hud-logo">かわguesser</span>
+      <span id="hud-mode" class="hud-chip"></span>
+      <span id="hud-round" class="hud-chip"></span>
+      <span id="hud-score" class="hud-chip"></span>
+    </header>
+    <div id="loading" class="loading" hidden>場所を探しています…</div>
+    <div id="guess-panel" class="guess-panel">
+      <button id="guess-toggle" class="guess-toggle" type="button">🗺 地図を開く</button>
+      <div id="guess-map"></div>
+      <div class="guess-actions">
+        <button id="hint-btn" class="hint-btn" type="button" hidden>💡 ヒント（−1000点）</button>
+        <button id="submit-btn" class="primary" type="button" disabled>この場所で決定</button>
+      </div>
+    </div>
+
+    <!-- 答え合わせ -->
+    <div id="answer" class="overlay" hidden>
+      <div class="answer-card">
+        <div id="answer-map"></div>
+        <div class="answer-body">
+          <p class="answer-score"><span id="answer-calc" class="answer-calc" hidden></span><span id="answer-points"></span><small>点</small></p>
+          <p id="answer-distance" class="answer-distance"></p>
+          <div id="answer-spot" hidden>
+            <h2 id="answer-name"></h2>
+            <p id="answer-text"></p>
+          </div>
+          <button id="next-btn" class="primary" type="button">次の問題へ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <p class="result-label">合計</p>
+      <p class="result-total"><span id="result-total"></span><small> / <span id="result-max"></span>点</small></p>
+      <p id="result-message" class="result-message"></p>
+      <div id="result-map"></div>
+      <ol id="result-list" class="result-list"></ol>
+      <div class="result-actions">
+        <button id="again-btn" class="primary" type="button">もう一度遊ぶ</button>
+        <button id="home-btn" type="button">モード選択へ</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

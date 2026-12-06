@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>かわguesser 地点登録</title>
+  <meta name="robots" content="noindex">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif; color: #22261f; background: #f6f1e4; }
+    header { padding: .6rem 1rem; background: #2f5d3a; color: #fff; display: flex; gap: 1rem; align-items: baseline; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 0; font-size: .9rem; opacity: .85; }
+    main { display: grid; grid-template-columns: 1fr 1fr 360px; height: calc(100vh - 44px); }
+    #map, #pano { height: 100%; }
+    aside { padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; }
+    label { font-weight: 700; font-size: .9rem; display: flex; flex-direction: column; gap: .25rem; }
+    input, textarea { font: inherit; padding: .45rem; border: 1px solid #bbb; border-radius: 6px; }
+    textarea { min-height: 4.5em; resize: vertical; }
+    .coords { font-family: monospace; font-size: .85rem; background: #fff; padding: .5rem; border-radius: 6px; word-break: break-all; }
+    button { font: inherit; padding: .6rem 1rem; border-radius: 999px; border: 0; background: #d9822b; color: #fff; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    h2 { font-size: 1rem; margin: .8rem 0 0; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: .35rem .5rem; border-bottom: 1px solid #ddd5c0; cursor: pointer; font-size: .9rem; }
+    li:hover { background: #fff; }
+    #out { font-family: monospace; font-size: .8rem; min-height: 8em; }
+    .msg { font-size: .85rem; color: #2f5d3a; min-height: 1.2em; }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>かわguesser 地点登録</h1>
+    <p>地図をクリック → 右のストリートビューで位置を調整 → 名前と紹介文を入れて「この地点を追加」</p>
+  </header>
+  <main>
+    <div id="map"></div>
+    <div id="pano"></div>
+    <aside>
+      <div class="coords" id="coords">地図をクリックしてください</div>
+      <label>名前 <input id="name" placeholder="例：天山文庫"></label>
+      <label>紹介文（1〜2行） <textarea id="text" placeholder="例：詩人・草野心平ゆかりの文庫。"></textarea></label>
+      <label><span><input type="checkbox" id="use-pano-pos"> 正解位置をストリートビューの撮影地点にする</span></label>
+      <button id="add" disabled>この地点を追加（1行をコピー）</button>
+      <p class="msg" id="msg"></p>
+      <h2>追加した行（spots.js の SPOTS に貼り付け）</h2>
+      <textarea id="out" readonly></textarea>
+      <h2>登録済みの地点（クリックで移動）</h2>
+      <ul id="existing"></ul>
+    </aside>
+  </main>
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>
